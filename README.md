@@ -10,10 +10,13 @@ Une appli simple pour suivre mes calories et mes macros au quotidien.
 - Voir le total de la journée
 - Supprimer un aliment
 - Sauvegarde automatique (une nouvelle liste chaque jour)
+- Mes aliments : les aliments déjà utilisés se rajoutent en un appui
+- Objectifs du jour avec barres de progression
 
 ## Prochaines étapes
 
-- [ ] Mes aliments favoris
+- [x] Mes aliments favoris
+- [x] Objectifs du jour
 - [ ] Mes repas habituels en un clic
 - [ ] Recherche d'aliments avec Open Food Facts
 - [ ] Scan de code-barres
