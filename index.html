@@ -9,8 +9,13 @@
 <body>
   <h1>Mon appli nutrition 💪</h1>
 
-  <!-- Formulaire pour ajouter un aliment -->
-  <h2>Ajouter un aliment</h2>
+  <!-- Mes aliments : un appui pour les rajouter -->
+  <h2>Mes aliments</h2>
+  <p id="message-favoris" class="aide">Les aliments que tu ajoutes s'enregistreront ici. Ensuite, un seul appui suffira pour les rajouter !</p>
+  <div id="favoris"></div>
+
+  <!-- Formulaire pour ajouter un nouvel aliment -->
+  <h2>Ajouter un nouvel aliment</h2>
   <form id="formulaire">
     <input type="text" id="nom" placeholder="Nom (ex : poulet)" required>
     <input type="number" id="calories" placeholder="Calories" min="0" step="any" required>

@@ -107,5 +107,58 @@ li {
 }
 
 .supprimer:hover {
-  background-color: #f8b4b4;
+    background-color: #f8b4b4;
+}
+
+  /* Le petit texte d'aide (sans la carte blanche des autres paragraphes) */
+.aide {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  color: #616e7c;
+  line-height: 1.5;
+}
+
+/* La zone des aliments favoris : les boutons les uns à côté des autres */
+#favoris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Chaque favori : une "pastille" arrondie */
+.favori {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #0f766e;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* La partie de la pastille qui ajoute l'aliment */
+.ajouter-favori {
+  background-color: white;
+  color: #0f766e;
+  padding: 8px 12px;
+  border-radius: 0;
+  font-size: 0.95rem;
+}
+
+.ajouter-favori:hover {
+  background-color: #e6f4f1;
+}
+
+/* Le petit ✕ pour retirer un favori */
+.retirer-favori {
+  background-color: white;
+  color: #9aa5b1;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-weight: normal;
+}
+
+.retirer-favori:hover {
+  background-color: #fde8e8;
+  color: #c81e1e;
 }
