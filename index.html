@@ -16,7 +16,7 @@
 
   <!-- Formulaire pour ajouter un nouvel aliment -->
   <h2>Ajouter un nouvel aliment</h2>
-  <form id="formulaire">
+  <form id="formulaire" class="carte">
     <input type="text" id="nom" placeholder="Nom (ex : poulet)" required>
     <input type="number" id="calories" placeholder="Calories" min="0" step="any" required>
     <input type="number" id="proteines" placeholder="Protéines (g)" min="0" step="any" required>
@@ -25,14 +25,46 @@
     <button type="submit">Ajouter</button>
   </form>
 
-  <!-- Total de la journée -->
+  <!-- Total de la journée, avec une barre de progression par objectif -->
   <h2>Total du jour</h2>
-  <p>
-    Calories : <span id="total-calories">0</span> kcal<br>
-    Protéines : <span id="total-proteines">0</span> g<br>
-    Glucides : <span id="total-glucides">0</span> g<br>
-    Lipides : <span id="total-lipides">0</span> g
-  </p>
+  <div class="carte">
+    <div class="macro">
+      <div class="macro-texte">Calories : <span id="total-calories">0</span><span id="texte-objectif-calories"></span> kcal</div>
+      <div class="barre"><div class="remplissage" id="remplissage-calories"></div></div>
+    </div>
+    <div class="macro">
+      <div class="macro-texte">Protéines : <span id="total-proteines">0</span><span id="texte-objectif-proteines"></span> g</div>
+      <div class="barre"><div class="remplissage" id="remplissage-proteines"></div></div>
+    </div>
+    <div class="macro">
+      <div class="macro-texte">Glucides : <span id="total-glucides">0</span><span id="texte-objectif-glucides"></span> g</div>
+      <div class="barre"><div class="remplissage" id="remplissage-glucides"></div></div>
+    </div>
+    <div class="macro">
+      <div class="macro-texte">Lipides : <span id="total-lipides">0</span><span id="texte-objectif-lipides"></span> g</div>
+      <div class="barre"><div class="remplissage" id="remplissage-lipides"></div></div>
+    </div>
+  </div>
+
+  <!-- Réglage des objectifs : un panneau qui se déplie quand on appuie dessus -->
+  <details class="carte">
+    <summary>⚙️ Mes objectifs</summary>
+    <form id="formulaire-objectifs">
+      <label>Calories (kcal)
+        <input type="number" id="objectif-calories" min="0" step="any" placeholder="ex : 2500">
+      </label>
+      <label>Protéines (g)
+        <input type="number" id="objectif-proteines" min="0" step="any" placeholder="ex : 150">
+      </label>
+      <label>Glucides (g)
+        <input type="number" id="objectif-glucides" min="0" step="any" placeholder="ex : 300">
+      </label>
+      <label>Lipides (g)
+        <input type="number" id="objectif-lipides" min="0" step="any" placeholder="ex : 80">
+      </label>
+      <button type="submit">Enregistrer mes objectifs</button>
+    </form>
+  </details>
 
   <!-- Liste des aliments mangés -->
   <h2>Ce que j'ai mangé</h2>

@@ -1,4 +1,4 @@
-/* Le fond de la page et la police */
+/* ===== La page ===== */
 body {
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   background-color: #f2f4f7;
@@ -8,29 +8,30 @@ body {
   padding: 20px;
 }
 
-/* Le grand titre */
 h1 {
   text-align: center;
   color: #0f766e;
 }
 
-/* Les sous-titres */
 h2 {
   font-size: 1.1rem;
   margin-top: 28px;
 }
 
-/* Le formulaire : les cases les unes sous les autres, dans une carte blanche */
-form {
-  display: grid;
-  gap: 10px;
+/* ===== Les cartes blanches (formulaire, totaux, objectifs) ===== */
+.carte {
   background-color: white;
   padding: 16px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* Les cases à remplir */
+/* ===== Les formulaires ===== */
+form {
+  display: grid;
+  gap: 10px;
+}
+
 input {
   padding: 12px;
   font-size: 1rem;
@@ -38,13 +39,19 @@ input {
   border-radius: 8px;
 }
 
-/* La case dans laquelle on est en train d'écrire */
 input:focus {
   outline: none;
   border-color: #0f766e;
 }
 
-/* Le bouton Ajouter */
+/* Les intitulés au-dessus des cases (dans "Mes objectifs") */
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: #616e7c;
+}
+
 button {
   padding: 12px;
   font-size: 1rem;
@@ -56,77 +63,75 @@ button {
   cursor: pointer;
 }
 
-/* Le bouton quand on passe la souris dessus */
 button:hover {
   background-color: #115e59;
 }
 
-/* Le bloc des totaux */
-p {
-  background-color: white;
-  padding: 16px;
-  border-radius: 12px;
-  line-height: 1.8;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+/* ===== Les totaux et les barres de progression ===== */
+.macro {
+  margin-bottom: 14px;
+}
+
+.macro:last-child {
+  margin-bottom: 0;
 }
 
 /* Les chiffres des totaux, en gras et en couleur */
-span {
+.macro-texte span {
   font-weight: bold;
   color: #0f766e;
 }
 
-/* La liste des aliments : une petite carte par aliment */
-ul {
-  list-style: none;
-  padding: 0;
+/* Le fond gris de la barre */
+.barre {
+  height: 10px;
+  margin-top: 6px;
+  background-color: #e4e7eb;
+  border-radius: 999px;
+  overflow: hidden;
 }
 
-li {
-  background-color: white;
-  padding: 12px 16px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  border-left: 4px solid #0f766e;
+/* La partie colorée qui se remplit */
+.remplissage {
+  height: 100%;
+  width: 0%;
+  background-color: #0f766e;
+  border-radius: 999px;
+  transition: width 0.4s;
 }
 
-/* Chaque aliment : le texte à gauche, le bouton ✕ à droite */
-li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+/* Quand l'objectif est atteint : la barre devient dorée */
+.remplissage.atteint {
+  background-color: #d97706;
 }
 
-/* Le petit bouton de suppression (classe "supprimer") */
-.supprimer {
-  padding: 4px 10px;
-  font-size: 0.9rem;
-  background-color: #fde8e8;
-  color: #c81e1e;
+/* ===== Le panneau "Mes objectifs" ===== */
+details {
+  margin-top: 16px;
 }
 
-.supprimer:hover {
-    background-color: #f8b4b4;
+summary {
+  cursor: pointer;
+  font-weight: bold;
 }
 
-  /* Le petit texte d'aide (sans la carte blanche des autres paragraphes) */
+/* Un peu d'espace sous le titre quand le panneau est ouvert */
+details[open] summary {
+  margin-bottom: 12px;
+}
+
+/* ===== Mes aliments (favoris) ===== */
 .aide {
-  background: none;
-  box-shadow: none;
-  padding: 0;
   color: #616e7c;
   line-height: 1.5;
 }
 
-/* La zone des aliments favoris : les boutons les uns à côté des autres */
 #favoris {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-/* Chaque favori : une "pastille" arrondie */
 .favori {
   display: flex;
   align-items: center;
@@ -136,7 +141,6 @@ li {
   overflow: hidden;
 }
 
-/* La partie de la pastille qui ajoute l'aliment */
 .ajouter-favori {
   background-color: white;
   color: #0f766e;
@@ -149,7 +153,6 @@ li {
   background-color: #e6f4f1;
 }
 
-/* Le petit ✕ pour retirer un favori */
 .retirer-favori {
   background-color: white;
   color: #9aa5b1;
@@ -161,4 +164,33 @@ li {
 .retirer-favori:hover {
   background-color: #fde8e8;
   color: #c81e1e;
+}
+
+/* ===== La liste "Ce que j'ai mangé" ===== */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border-left: 4px solid #0f766e;
+}
+
+.supprimer {
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  background-color: #fde8e8;
+  color: #c81e1e;
+}
+
+.supprimer:hover {
+  background-color: #f8b4b4;
 }

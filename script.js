@@ -2,6 +2,7 @@
 
 // On récupère les éléments de la page dont on a besoin
 const formulaire = document.getElementById("formulaire");
+const formulaireObjectifs = document.getElementById("formulaire-objectifs");
 const liste = document.getElementById("liste");
 const zoneFavoris = document.getElementById("favoris");
 const messageFavoris = document.getElementById("message-favoris");
@@ -15,6 +16,14 @@ let aliments = JSON.parse(localStorage.getItem(cleSauvegarde)) || [];
 
 // Mes aliments favoris, gardés pour toujours (pas seulement aujourd'hui)
 let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+
+// Mes objectifs du jour (0 = pas d'objectif)
+let objectifs = JSON.parse(localStorage.getItem("objectifs")) || {
+  calories: 0,
+  proteines: 0,
+  glucides: 0,
+  lipides: 0
+};
 
 // ===== 2. Petites fonctions utiles =====
 
@@ -72,6 +81,38 @@ function ajouterAliment(aliment) {
 
 // ===== 3. Affichage =====
 
+// Affiche le total d'un nutriment et sa barre de progression
+// (nom vaut "calories", "proteines", "glucides" ou "lipides")
+function afficherMacro(nom, total) {
+  const objectif = objectifs[nom];
+  const texteObjectif = document.getElementById("texte-objectif-" + nom);
+  const remplissage = document.getElementById("remplissage-" + nom);
+  const barre = remplissage.parentElement; // le fond gris autour du remplissage
+
+  document.getElementById("total-" + nom).textContent = arrondir(total);
+
+  if (objectif > 0) {
+    // Il y a un objectif : on affiche "/ objectif" et on remplit la barre
+    texteObjectif.textContent = " / " + objectif;
+    barre.style.display = "block";
+
+    // Le pourcentage atteint, sans dépasser 100 %
+    const pourcentage = Math.min(100, (total / objectif) * 100);
+    remplissage.style.width = pourcentage + "%";
+
+    // Une autre couleur quand l'objectif est atteint
+    if (total >= objectif) {
+      remplissage.classList.add("atteint");
+    } else {
+      remplissage.classList.remove("atteint");
+    }
+  } else {
+    // Pas d'objectif : on cache la barre
+    texteObjectif.textContent = "";
+    barre.style.display = "none";
+  }
+}
+
 // Affiche les pastilles "Mes aliments"
 function afficherFavoris() {
   zoneFavoris.innerHTML = "";
@@ -127,7 +168,7 @@ function afficherFavoris() {
   });
 }
 
-// Affiche la liste du jour, les totaux et les favoris
+// Affiche la liste du jour, les totaux avec leurs barres, et les favoris
 function afficher() {
   // On vide la liste affichée avant de la reconstruire
   liste.innerHTML = "";
@@ -162,14 +203,22 @@ function afficher() {
     totalLipides = totalLipides + aliment.lipides;
   });
 
-  // On affiche les totaux sur la page
-  document.getElementById("total-calories").textContent = arrondir(totalCalories);
-  document.getElementById("total-proteines").textContent = arrondir(totalProteines);
-  document.getElementById("total-glucides").textContent = arrondir(totalGlucides);
-  document.getElementById("total-lipides").textContent = arrondir(totalLipides);
+  // On affiche chaque total avec sa barre de progression
+  afficherMacro("calories", totalCalories);
+  afficherMacro("proteines", totalProteines);
+  afficherMacro("glucides", totalGlucides);
+  afficherMacro("lipides", totalLipides);
 
   // Et on met à jour les pastilles "Mes aliments"
   afficherFavoris();
+}
+
+// Remplit le formulaire "Mes objectifs" avec les valeurs déjà enregistrées
+function remplirFormulaireObjectifs() {
+  document.getElementById("objectif-calories").value = objectifs.calories || "";
+  document.getElementById("objectif-proteines").value = objectifs.proteines || "";
+  document.getElementById("objectif-glucides").value = objectifs.glucides || "";
+  document.getElementById("objectif-lipides").value = objectifs.lipides || "";
 }
 
 // ===== 4. Quand on clique sur "Ajouter" =====
@@ -190,5 +239,26 @@ formulaire.addEventListener("submit", function (evenement) {
   document.getElementById("nom").focus();
 });
 
-// ===== 5. Au chargement de la page, on affiche tout =====
+// ===== 5. Quand on enregistre ses objectifs =====
+
+formulaireObjectifs.addEventListener("submit", function (evenement) {
+  evenement.preventDefault();
+
+  // Une case vide donne 0, c'est-à-dire "pas d'objectif"
+  objectifs = {
+    calories: Number(document.getElementById("objectif-calories").value),
+    proteines: Number(document.getElementById("objectif-proteines").value),
+    glucides: Number(document.getElementById("objectif-glucides").value),
+    lipides: Number(document.getElementById("objectif-lipides").value)
+  };
+  localStorage.setItem("objectifs", JSON.stringify(objectifs));
+
+  afficher();
+
+  // On replie le panneau "Mes objectifs"
+  formulaireObjectifs.parentElement.open = false;
+});
+
+// ===== 6. Au chargement de la page, on affiche tout =====
+remplirFormulaireObjectifs();
 afficher();
