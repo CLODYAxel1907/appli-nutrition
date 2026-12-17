@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon appli nutrition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Mon appli nutrition 💪</h1>
+
+  <!-- Formulaire pour ajouter un aliment -->
+  <h2>Ajouter un aliment</h2>
+  <form id="formulaire">
+    <input type="text" id="nom" placeholder="Nom (ex : poulet)" required>
+    <input type="number" id="calories" placeholder="Calories" min="0" step="any" required>
+    <input type="number" id="proteines" placeholder="Protéines (g)" min="0" step="any" required>
+    <input type="number" id="glucides" placeholder="Glucides (g)" min="0" step="any" required>
+    <input type="number" id="lipides" placeholder="Lipides (g)" min="0" step="any" required>
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <!-- Total de la journée -->
+  <h2>Total du jour</h2>
+  <p>
+    Calories : <span id="total-calories">0</span> kcal<br>
+    Protéines : <span id="total-proteines">0</span> g<br>
+    Glucides : <span id="total-glucides">0</span> g<br>
+    Lipides : <span id="total-lipides">0</span> g
+  </p>
+
+  <!-- Liste des aliments mangés -->
+  <h2>Ce que j'ai mangé</h2>
+  <ul id="liste"></ul>
+
+  <!-- On relie la page au fichier JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
