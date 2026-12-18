@@ -23,4 +23,4 @@ Une appli simple pour suivre mes calories et mes macros au quotidien.
 
 ## Fait avec
 
-HTML, CSS et JavaScript.
+HTML, CSS et JavaScript, versionné avec Git et hébergé sur GitHub Pages.
